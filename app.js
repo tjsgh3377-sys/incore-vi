@@ -566,7 +566,7 @@
         '<p class="cta__sub">' + esc(t.subtitle) + "</p>" +
         '<div class="cta__btns">' +
           '<a href="contact.html" class="btn btn--fill">' + esc(t.primaryCta) + "</a>" +
-          '<a href="assets/catalog.pdf" class="btn btn--line" target="_blank" rel="noopener">' + esc(t.secondaryCta) + "</a>" +
+          '<a href="products.html" class="btn btn--line">' + esc(t.secondaryCta) + "</a>" +
         "</div>" +
         '<div class="cta__contact">' +
           "<span>TEL " + esc(t.tel) + "</span>" +
@@ -577,6 +577,16 @@
   }
 
   // 문의하기 전용 페이지 (폼 + 다이렉트 컨택 카드)
+  // 개인정보 수집·이용 상세. [자세히 보기] 버튼으로 접었다 편다.
+  // (예전에는 href="#" 라 누르면 페이지 맨 위로 튀었다)
+  function privacyBox(cp) {
+    var rows = cp.privacyDetail || [];
+    if (!rows.length) return "";
+    return '<div class="cform__privacy" id="cf_privacybox" hidden><ul>' +
+      rows.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") +
+      "</ul></div>";
+  }
+
   function contactPage(c) {
     var cp = c.contactPage || {};
     var f = cp.fields || {};
@@ -596,7 +606,14 @@
         '<div class="cform__row">' + field("name") + field("company") + "</div>" +
         '<div class="cform__row">' + field("email", "email") + field("phone", "tel") + "</div>" +
         field("message", "textarea", true) +
-        '<label class="cform__agree"><input type="checkbox" id="cf_agree"><span>' + esc(cp.privacy) + '</span> <a href="#" class="cform__agreelink">' + esc(cp.privacyLink || "") + "</a></label>" +
+        // 링크는 label 밖에 둔다. 안에 두면 클릭이 동의 체크박스까지 토글한다.
+        '<div class="cform__agreerow">' +
+          '<label class="cform__agree"><input type="checkbox" id="cf_agree"><span>' + esc(cp.privacy) + "</span></label>" +
+          (cp.privacyLink
+            ? '<button type="button" class="cform__agreelink" id="cf_privacy" aria-expanded="false" aria-controls="cf_privacybox">' + esc(cp.privacyLink) + "</button>"
+            : "") +
+        "</div>" +
+        privacyBox(cp) +
         '<button type="button" class="cform__submit" id="cf_submit">' + esc(cp.submit || "Gửi liên hệ →") + "</button>" +
       "</div>";
     var direct =
@@ -750,6 +767,17 @@
   }
 
   function setupContactForm(c) {
+    var pv = document.getElementById("cf_privacy");
+    var box = document.getElementById("cf_privacybox");
+    if (pv && box) {
+      pv.addEventListener("click", function () {
+        var opening = box.hasAttribute("hidden");
+        if (opening) box.removeAttribute("hidden");
+        else box.setAttribute("hidden", "");
+        pv.setAttribute("aria-expanded", opening ? "true" : "false");
+      });
+    }
+
     var btn = document.getElementById("cf_submit");
     if (!btn) return;
     btn.addEventListener("click", function () {

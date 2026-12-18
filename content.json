@@ -1274,6 +1274,12 @@
     },
     "privacy": "Tôi đồng ý với việc thu thập và sử dụng thông tin cá nhân",
     "privacyLink": "Xem chi tiết",
+    "privacyDetail": [
+      "Mục đích thu thập: Tiếp nhận và phản hồi yêu cầu tư vấn",
+      "Thông tin thu thập: Họ tên, tên công ty, email, số điện thoại, nội dung liên hệ",
+      "Thời gian lưu giữ: Hủy bỏ sau khi hoàn tất xử lý yêu cầu",
+      "Bạn có quyền từ chối cung cấp thông tin. Tuy nhiên khi đó chúng tôi không thể phản hồi yêu cầu của bạn."
+    ],
     "submit": "Gửi liên hệ →",
     "directTitle": "Liên hệ trực tiếp",
     "hoursLabel": "Giờ làm việc",

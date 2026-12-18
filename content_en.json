@@ -1274,6 +1274,12 @@
     },
     "privacy": "I agree to the collection and use of my personal information",
     "privacyLink": "View details",
+    "privacyDetail": [
+      "Purpose: To receive and respond to your enquiry",
+      "Information collected: Name, company, email, phone number, enquiry details",
+      "Retention: Discarded once your enquiry has been handled",
+      "You may decline to provide this information. In that case we will not be able to respond to your enquiry."
+    ],
     "submit": "Send enquiry →",
     "directTitle": "Direct contact",
     "hoursLabel": "Business hours",

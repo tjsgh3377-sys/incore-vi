@@ -650,6 +650,7 @@
     cpc.appendChild(dualText("제출 버튼 텍스트", cp, cpEn, "submit"));
     cpc.appendChild(dualText("개인정보 동의 문구", cp, cpEn, "privacy"));
     cpc.appendChild(dualText("약관 링크 텍스트", cp, cpEn, "privacyLink"));
+    cpc.appendChild(dualLines("개인정보 수집·이용 상세 (줄바꿈으로 여러 줄)", cp, cpEn, "privacyDetail"));
     cpc.appendChild(dualText("Direct 카드 제목", cp, cpEn, "directTitle"));
     cpc.appendChild(dualText("운영시간 라벨", cp, cpEn, "hoursLabel"));
     cpc.appendChild(dualLines("운영시간 (줄바꿈으로 여러 줄)", cp, cpEn, "hours"));
